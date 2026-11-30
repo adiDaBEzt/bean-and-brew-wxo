@@ -3,7 +3,7 @@
 *Carry each user's identity from sign-in to the database, so a multi-agent assistant answers every employee
 correctly and never shows them data their role can't see.*
 
-By Pranav Modgil
+By Pranav Modgil & Aditya Krishnan
 
 ## Overview
 
