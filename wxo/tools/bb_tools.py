@@ -237,9 +237,28 @@ def bb_restock_inventory(sku: str, quantity: int,
         return {"error": str(e)}
 
 
+# ---------------------------------------------------------------------------------------------
+# Lab Step 4, Task 2: build the bb_get_team_roster tool.
+#
+# Goal: list employees (emp_id, name, email, phone, store_id, role, salary) from the EMPLOYEES table.
+#   * Only store managers and HR administrators may call this tool.
+#   * Each role must reach Snowflake through its own connection: bb_sf_manager or bb_sf_hr.
+#   * Do NOT hide salary or contact fields in Python. Snowflake masks them for the manager role
+#     (your policies from Task 1) and returns them in full for HR. Store scope is also enforced
+#     by Snowflake's RAP_SCOPE row access policy.
+#
+# Use the other tools in this file as a model:
+#   * _creds([...]) declares which Orchestrate connections the tool needs. It takes Snowflake role
+#     suffixes, such as "manager", not app roles.
+#   * _session(bb_role, allowed_app_roles, bb_store_id, bb_region) checks the allow-list and opens a
+#     Snowflake cursor as the caller's role. It raises AccessDenied for other roles.
+#   * _rows(cur, sql) runs a query and returns a list of dicts.
+#
+# Stuck? The reference answer is in solutions/wxo/tools/bb_tools.py.
+# ---------------------------------------------------------------------------------------------
 @tool(name="bb_get_team_roster",
       description="List employees. Store managers see their own store team with salary and contact details hidden; HR admins see everyone in full.",
-      expected_credentials=_creds(["manager", "hr"]))
+      expected_credentials=_creds([]))  # TODO 1: list the two Snowflake role suffixes this tool connects as.
 def bb_get_team_roster(bb_role: str = "", bb_store_id: str = "", bb_region: str = "") -> dict:
     """
     Args:
@@ -248,9 +267,10 @@ def bb_get_team_roster(bb_role: str = "", bb_store_id: str = "", bb_region: str 
         bb_region: Verified region (filled automatically from context).
     """
     try:
-        with _session(bb_role, {"store_manager", "hr_admin"}, bb_store_id, bb_region) as cur:
-            sql = ("SELECT emp_id, name, email, phone, store_id, role, salary FROM EMPLOYEES "
-                   "ORDER BY store_id, role, name LIMIT 30")
+        allowed_roles: set = set()  # TODO 2: the app roles that may call this tool.
+        with _session(bb_role, allowed_roles, bb_store_id, bb_region) as cur:
+            # TODO 3: write the SELECT. Order by store, role and name, and return at most 30 rows.
+            sql = ""
             return {"rows": _rows(cur, sql)}
     except AccessDenied as e:
         return {"error": str(e)}

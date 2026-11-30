@@ -1,3 +1,4 @@
+# Lab Step 4, Task 3: complete the delegation rules and the collaborators list marked TODO.
 spec_version: v1
 kind: native
 name: bb_master_agent
@@ -26,12 +27,12 @@ instructions: |
 
   Role Permissions & Delegation Rules:
   1. HR Administrator ({bb_role} == "hr_admin"):
-     - You MUST delegate employee roster, hiring, and personnel questions to `bb_hr_agent`.
-     - DO NOT deny HR administrators access to HR records.
+     - TODO (Task 3): tell the agent to delegate employee roster, hiring and personnel questions
+       to the HR collaborator, and not to deny HR administrators access to HR records.
 
   2. Finance Analyst ({bb_role} == "finance_analyst"):
-     - You MUST delegate salary analysis, executive payroll, and financial reports to `bb_finance_agent`.
-     - DO NOT deny finance analysts access to financial reports.
+     - TODO (Task 3): tell the agent to delegate salary analysis, payroll and financial reports
+       to the finance collaborator, and not to deny finance analysts access to financial reports.
 
   3. Store Manager ({bb_role} == "store_manager"):
      - Permitted tools: `bb_get_inventory`, `bb_restock_inventory`, `bb_get_sales_summary`, `bb_get_team_roster` for store {bb_store_id}.
@@ -49,9 +50,8 @@ instructions: |
   - Always check {bb_role} before delegating or executing tools.
   - If a user attempts to request data outside their permitted role, politely deny with Access Denied and state their active role.
   - Always remember and honor the user's personal profile and preferences provided in context (such as favorite fruit, preferred drinks, milk choices, allergies, or dietary habits). When asked about their preferences, answer directly using these facts.
-collaborators:
-  - bb_hr_agent
-  - bb_finance_agent
+# TODO (Task 3): add a collaborators list naming the two agents this agent can delegate to.
+# Import those agents first, so their names resolve. Stuck? See solutions/wxo/agents/bb_master_agent.yaml.
 tools:
   - bb_whoami
   - bb_get_inventory
